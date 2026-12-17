@@ -1,0 +1,149 @@
+/* 숲결 인테리어 — FigCraft 시안(home.figcraft)을 옮긴 스타일
+   색·글자·간격은 아래 변수(디자인 토큰)만 고치면 사이트 전체에 반영된다 */
+:root {
+  --ink: #1E2A24;
+  --sub: #55605A;
+  --muted: #8A938D;
+  --green: #2F5D4A;
+  --green-dark: #234637;
+  --sand: #E9E2D6;
+  --cream: #F7F4EE;
+  --line: #E2DDD3;
+  --footer: #18231E;
+  --font: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --container: 1200px;
+  --section-pad: 120px;
+  --radius-card: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--ink); background: #fff; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.container { width: min(var(--container), 100% - 48px); margin: 0 auto; }
+
+/* 버튼 */
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 16px 30px; font-size: 16px; font-weight: 700; transition: transform .2s, background .2s, box-shadow .2s; }
+.btn-primary { background: var(--green); color: #fff; }
+.btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(47, 93, 74, .25); }
+.btn-outline { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+
+/* 1. 헤더 */
+.header { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.header .container { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.logo { font-size: 22px; font-weight: 900; color: var(--green-dark); }
+.nav { display: flex; gap: 40px; }
+.nav a { font-size: 16px; font-weight: 500; }
+.nav a:hover { color: var(--green); }
+
+/* 2. 히어로 */
+.hero { background: var(--cream); padding: 96px 0 110px; }
+.hero .container { display: flex; align-items: center; gap: 80px; }
+.hero-text { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.eyebrow { font-size: 16px; font-weight: 700; color: var(--green); letter-spacing: .04em; }
+.hero h1 { font-size: 56px; font-weight: 700; line-height: 1.32; letter-spacing: -0.02em; white-space: nowrap; }
+.hero-desc { font-size: 19px; line-height: 1.7; color: var(--sub); }
+.hero-buttons { display: flex; gap: 14px; }
+.hero-visual { position: relative; width: 560px; height: 520px; flex-shrink: 0; }
+.photo { width: 100%; height: 100%; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; color: #6E6455; background: linear-gradient(180deg, #D9D1C3, #BFB3A0); }
+
+/* 떠 있는 배지: 시안의 FloatBadge1·2 → 위아래로 천천히 움직인다 */
+.badge { position: absolute; background: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: 0 12px 32px rgba(30, 42, 36, .15); display: flex; flex-direction: column; gap: 4px; animation: float 4s ease-in-out infinite; }
+.badge small { font-size: 14px; font-weight: 500; color: var(--sub); }
+.badge strong { font-size: 20px; font-weight: 700; }
+.badge-estimate { left: -48px; top: 330px; }
+.badge-rating { left: 430px; top: 48px; animation-delay: -2s; }
+.badge-rating strong { color: var(--green-dark); }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* 공통 섹션 머리 */
+.section { padding: var(--section-pad) 0; }
+.section-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 56px; }
+.section-head .label { font-size: 15px; font-weight: 700; color: var(--green); letter-spacing: .04em; }
+.section-head h2 { font-size: 40px; font-weight: 700; line-height: 1.4; }
+.section-head p { font-size: 18px; line-height: 1.6; color: var(--sub); }
+
+/* 3. 서비스 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-card); padding: 36px 32px; display: flex; flex-direction: column; gap: 16px; transition: transform .25s, box-shadow .25s; }
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(30, 42, 36, .08); }
+.service-card .num { width: 56px; height: 56px; border-radius: 16px; background: var(--sand); color: var(--green-dark); font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.service-card h3 { font-size: 22px; font-weight: 700; }
+.service-card p { font-size: 16px; line-height: 1.65; color: var(--sub); }
+.service-card .more { font-size: 15px; font-weight: 700; color: var(--green); }
+
+/* 4. 시공 사례 */
+.portfolio { background: var(--cream); }
+.portfolio .head-row { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
+.portfolio .head-row .section-head { margin-bottom: 0; }
+.work-card { display: flex; flex-direction: column; gap: 12px; }
+.work-card .photo { height: 300px; border-radius: 20px; transition: transform .3s; }
+.work-card:hover .photo { transform: scale(1.02); }
+.work-card h3 { font-size: 20px; font-weight: 700; }
+.work-card span { font-size: 15px; color: var(--muted); }
+.photo.tone-2 { background: linear-gradient(180deg, #CFD8D2, #A9B9AF); }
+.photo.tone-3 { background: linear-gradient(180deg, #DDD5CB, #C4B3A1); }
+
+/* 5. 진행 과정 */
+.process { background: var(--green-dark); color: #fff; }
+.process .section-head .label { color: #9FC3B1; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.step { background: rgba(255, 255, 255, .08); border-radius: 20px; padding: 28px 26px; display: flex; flex-direction: column; gap: 10px; }
+.step small { font-size: 14px; font-weight: 700; color: #9FC3B1; letter-spacing: .06em; }
+.step h3 { font-size: 21px; font-weight: 700; }
+.step p { font-size: 15px; line-height: 1.6; color: #C9D6CF; }
+
+/* 6. 후기 */
+.review { background: var(--cream); text-align: center; }
+.review .quote-mark { font-size: 72px; font-weight: 700; color: var(--green); line-height: .8; }
+.review blockquote { font-size: 26px; font-weight: 500; line-height: 1.65; margin: 20px 0; }
+.review cite { font-size: 16px; font-style: normal; font-weight: 500; color: var(--muted); }
+
+/* 7. 상담 배너 */
+.cta { padding: 96px 0; }
+.cta-box { background: var(--green); border-radius: 32px; padding: 56px 64px; display: flex; align-items: center; justify-content: space-between; gap: 40px; color: #fff; }
+.cta-box h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+.cta-box p { font-size: 18px; color: #D5E2DB; }
+.cta-box .btn { background: #fff; color: var(--green-dark); padding: 18px 34px; font-size: 17px; flex-shrink: 0; }
+.cta-box .btn:hover { transform: translateY(-2px); }
+
+/* 8. 푸터 */
+.footer { background: var(--footer); color: #fff; padding: 56px 0; }
+.footer .container { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.footer .brand { font-size: 20px; font-weight: 900; margin-bottom: 10px; }
+.footer p { font-size: 14px; color: #9AA59F; line-height: 1.8; }
+.footer .right { text-align: right; }
+.footer .tel { font-size: 18px; font-weight: 700; }
+
+/* 스크롤하면 섹션이 아래에서 올라오며 나타난다 */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* 모바일 (시안은 PC 1440 기준 → 좁은 화면은 세로로 쌓는다) */
+@media (max-width: 900px) {
+  :root { --section-pad: 72px; }
+  .nav { display: none; }
+  .hero .container { flex-direction: column; align-items: stretch; gap: 56px; }
+  .hero h1 { font-size: 34px; white-space: normal; }
+  .hero-desc { font-size: 16px; }
+  .hero-visual { width: 100%; height: 360px; }
+  .badge-estimate { left: 12px; top: auto; bottom: 20px; }
+  .badge-rating { left: auto; right: 12px; top: 20px; }
+  .section-head h2 { font-size: 28px; }
+  .cards, .steps { grid-template-columns: 1fr; }
+  .portfolio .head-row { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .review blockquote { font-size: 19px; }
+  .cta-box { flex-direction: column; align-items: flex-start; padding: 40px 28px; }
+  .footer .container { flex-direction: column; align-items: flex-start; }
+  .footer .right { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
