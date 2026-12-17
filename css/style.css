@@ -50,7 +50,7 @@ img { display: block; max-width: 100%; }
 .photo { width: 100%; height: 100%; border-radius: 28px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; color: #6E6455; background: linear-gradient(180deg, #D9D1C3, #BFB3A0); }
 
 /* 떠 있는 배지: 시안의 FloatBadge1·2 → 위아래로 천천히 움직인다 */
-.badge { position: absolute; background: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: 0 12px 32px rgba(30, 42, 36, .15); display: flex; flex-direction: column; gap: 4px; animation: float 4s ease-in-out infinite; }
+.badge { position: absolute; background: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: 0 12px 32px rgba(30, 42, 36, .15); display: flex; flex-direction: column; gap: 4px; animation: float 4s ease-in-out infinite; white-space: nowrap; }
 .badge small { font-size: 14px; font-weight: 500; color: var(--sub); }
 .badge strong { font-size: 20px; font-weight: 700; }
 .badge-estimate { left: -56px; top: 470px; }
